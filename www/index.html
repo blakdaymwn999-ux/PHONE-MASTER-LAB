@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10151b">
+<title>PHONE MASTER LAB</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e141b;color:#eef4f7;font-family:Arial,sans-serif;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:17px;color:#3de0a9;font-weight:bold}
+button{cursor:pointer}
+.lang{background:#202c36;color:white;border:1px solid #354650;padding:10px;border-radius:10px}
+.hero{margin-top:25px;padding:25px;background:linear-gradient(135deg,#183a37,#17232e);border:1px solid #31564d;border-radius:20px}
+.hero small{color:#3de0a9}
+.hero h1{font-size:25px;margin:13px 0}
+.hero p{color:#aebdc5;line-height:1.8;font-size:14px}
+.status{display:flex;align-items:center;gap:8px;color:#55d8a7;font-size:12px}
+.dot{width:8px;height:8px;background:#40d99e;border-radius:50%}
+h2{font-size:18px;margin-top:27px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#18232d;border:1px solid #293a46;border-radius:16px;padding:17px 12px;color:white;text-align:right;min-height:135px}
+.card:active{background:#243a40}
+.card .ico{font-size:27px}
+.card h3{font-size:14px;margin:12px 0 6px}
+.card p{font-size:11px;color:#a9b8c1;line-height:1.5;margin:0}
+.panel{margin-top:20px;background:#18232d;border:1px solid #293a46;border-radius:16px;padding:17px}
+.panel button{width:100%;padding:13px;background:#258d6b;border:0;border-radius:10px;color:white;font-weight:bold;margin-top:12px}
+#result{color:#49d8a5;font-size:13px;line-height:1.8;margin-top:12px}
+footer{text-align:center;color:#70818d;font-size:11px;padding:30px 0}
+</style>
+
+<style>
+.device-card{margin-top:18px;padding:18px;border:1px solid #344b52;border-radius:18px;background:linear-gradient(145deg,#172b35,#203c43);color:#edf7f5;box-shadow:0 10px 28px #0003}
+.device-card-head{display:flex;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid #ffffff20}
+.device-icon{width:54px;height:54px;border-radius:15px;background:#ffffff15;display:grid;place-items:center;font-size:28px}
+.device-card-head small{color:#9fc7bd;letter-spacing:2px;font-size:10px}
+.device-card-head h3{margin:5px 0;font-size:21px}
+.device-card-head span{color:#b7c9c8;font-size:13px}
+.device-details{padding-top:10px}
+.device-row{display:flex;flex-direction:column;gap:5px;padding:11px 2px;border-bottom:1px solid #ffffff12}
+.device-row span{font-size:12px;color:#a9c5c0}
+.device-row strong{font-size:14px;line-height:1.7;color:#fff;overflow-wrap:anywhere}
+.device-status{margin-top:15px;padding:10px;border-radius:10px;background:#245b4c;color:#c9f5df;font-size:12px;text-align:center}
+</style>
+
+</head>
+<body>
+<header>
+<div class="logo">◈ PHONE MASTER LAB</div>
+<button class="lang" onclick="toggleLang()">EN</button>
+</header>
+<section class="hero">
+<small>PROFESSIONAL REPAIR LABORATORY</small>
+<h1 id="heading">مختبر صيانة الهواتف</h1>
+<p id="intro">منصة ذكية لتشخيص أعطال الهواتف وإصلاح النظام وإدارة عمليات الصيانة.</p>
+<div class="status"><span class="dot"></span> READY FOR DIAGNOSTICS</div>
+</section>
+<h2 id="tools">أدوات المختبر</h2>
+<div class="grid">
+<button class="card" onclick="openTool('scan')"><span class="ico">🔍</span><h3>فحص الهاتف</h3><p>معلومات الجهاز وتشخيص الأعطال</p></button>
+<button class="card" onclick="openTool('usb')"><span class="ico">🔌</span><h3>USB OTG</h3><p>اكتشاف الأجهزة المتصلة</p></button>
+<button class="card" onclick="openTool('format')"><span class="ico">♻️</span><h3>الفورمات</h3><p>إرشادات إعادة ضبط المصنع</p></button>
+<button class="card" onclick="openTool('system')"><span class="ico">⚙️</span><h3>إصلاح النظام</h3><p>مشاكل الإقلاع والتحديثات</p></button>
+<button class="card" onclick="openTool('frp')"><span class="ico">🔐</span><h3>FRP LAB</h3><p>تشخيص الحماية واستعادة الحساب</p></button>
+<button class="card" onclick="openTool('flash')"><span class="ico">💾</span><h3>التفليش</h3><p>مكتبة الأنظمة الرسمية</p></button>
+<button class="card" onclick="openTool('brands')"><span class="ico">📱</span><h3>الشركات والموديلات</h3><p>مكتبة الأجهزة المدعومة</p></button>
+<button class="card" onclick="openTool('learn')"><span class="ico">📚</span><h3>مركز التعليم</h3><p>دروس الصيانة للمبتدئين والفنيين</p></button>
+</div>
+<div class="panel">
+<h3>FRP & LOCK RECOVERY LAB</h3>
+<select id="brand" style="width:100%;padding:12px;background:#202c36;color:white;border-radius:9px;margin:6px 0">
+<option>Samsung</option><option>Xiaomi</option><option>Huawei</option><option>Oppo</option><option>Vivo</option><option>Tecno</option><option>Infinix</option><option>Realme</option>
+</select>
+<select id="problem" style="width:100%;padding:12px;background:#202c36;color:white;border-radius:9px;margin:6px 0">
+<option value="screen">نسيان قفل الشاشة</option><option value="frp">ظهور حماية FRP</option><option value="account">نسيان حساب Google</option><option value="boot">الهاتف لا يقلع</option>
+</select>
+<input id="version" placeholder="إصدار Android (اختياري)" style="width:100%;padding:12px;background:#202c36;color:white;border-radius:9px;margin:6px 0;border:1px solid #354650">
+<button onclick="document.getElementById('result').textContent=FRPLab.diagnose(document.getElementById('brand').value,document.getElementById('problem').value,document.getElementById('version').value)">تشخيص القفل والحماية</button>
+</div>
+<div class="panel">
+<h3>FIRMWARE LAB - مكتبة الأنظمة</h3>
+<select id="fwBrand" onchange="FirmwareLab.loadModels()" style="width:100%;padding:12px;background:#202c36;color:white;border-radius:9px;margin:6px 0">
+<option>Samsung</option><option>Xiaomi</option><option>Huawei</option><option>Oppo</option><option>Vivo</option><option>Tecno</option><option>Infinix</option><option>Realme</option>
+</select>
+<select id="fwModel" style="width:100%;padding:12px;background:#202c36;color:white;border-radius:9px;margin:6px 0">
+<option value="">اختر الموديل</option>
+</select>
+<button onclick="FirmwareLab.search()">البحث عن النظام الرسمي</button>
+<div id="fwResult" style="white-space:pre-wrap;color:#49d8a5;font-size:12px;margin-top:12px"></div>
+</div>
+<div class="panel">
+<h3 id="quick">معلومات الجهاز الحالي</h3>
+<button onclick="deviceInfo()">بدء فحص المعلومات</button><button onclick="scanUSB()">فحص أجهزة USB OTG</button>
+<div id="result">لم يبدأ الفحص بعد.</div>
+</div>
+<footer>PHONE MASTER LAB · VERSION 1.0<br>Professional Android Repair Platform</footer>
+<script src="js/devices.js"></script>
+
+<div class="panel" id="deviceSearchPanel">
+  <h2>البحث عن جهاز</h2>
+  <input id="deviceCode" type="text" placeholder="أدخل اسم الجهاز أو رقم الموديل">
+  <button onclick="searchDevice()">بحث</button>
+  <div id="deviceSearchResult"></div>
+</div>
+
+<script src="js/usb.js"></script>
+<script src="js/diagnostics.js"></script>
+<script src="js/frp.js"></script>
+<script src="js/firmware.js"></script>
+<script>
+function openTool(name){
+const data={
+scan:'مختبر فحص الهاتف: يمكننا إضافة اختبارات الشاشة والبطارية والصوت والكاميرا.',
+usb:'USB OTG: اضغط زر فحص USB أدناه لاكتشاف الأجهزة المسموح بالوصول إليها.',
+format:'الفورمات: اختر إعادة ضبط المصنع من إعدادات الهاتف بعد حفظ بياناتك.',
+system:'إصلاح النظام: ابدأ بفحص تحديثات النظام ومساحة التخزين ومشاكل الإقلاع.',
+frp:'FRP LAB: تشخيص حالة الحماية وإرشادات استعادة حساب Google وإثبات الملكية.',
+flash:'مختبر التفليش: سنضيف مكتبة البرامج الثابتة الرسمية حسب موديل الهاتف.',
+brands:'الشركات المدعومة: Samsung, Xiaomi, Huawei, Oppo, Vivo, Tecno, Infinix, Realme.',
+learn:'مركز التعليم: دروس عملية للمبتدئين والفنيين.'
+};
+document.getElementById('result').textContent=data[name]||'القسم قيد التطوير';
+document.querySelector('.panel').scrollIntoView({behavior:'smooth'});
+}
+function deviceInfo(){
+let text='المتصفح: '+navigator.userAgent+' | اللغة: '+navigator.language+' | الشاشة: '+screen.width+' × '+screen.height;
+document.getElementById('result').textContent=text;
+}
+function scanUSB(){window.USBScanner.scan();}
+let en=false;
+function toggleLang(){
+en=!en;
+document.documentElement.lang=en?'en':'ar';
+document.documentElement.dir=en?'ltr':'rtl';
+document.getElementById('heading').textContent=en?'Phone Repair Laboratory':'مختبر صيانة الهواتف';
+document.getElementById('intro').textContent=en?'Smart phone diagnostics and system repair platform.':'منصة ذكية لتشخيص أعطال الهواتف وإصلاح النظام وإدارة عمليات الصيانة.';
+document.getElementById('tools').textContent=en?'Laboratory Tools':'أدوات المختبر';
+document.getElementById('quick').textContent=en?'Current Device Information':'معلومات الجهاز الحالي';
+document.querySelector('.lang').textContent=en?'AR':'EN';
+}
+</script>
+
+<script>
+function searchDevice() {
+  const value = document.getElementById('deviceCode').value.trim();
+  const out = document.getElementById('deviceSearchResult');
+  if (!value) {
+    out.textContent = 'أدخل اسم الجهاز أو رقم الموديل.';
+    return;
+  }
+  let found = null, brandName = '';
+  for (const [brand, devices] of Object.entries(DeviceDatabase.brands)) {
+    found = devices.find(d =>
+      d.model.toLowerCase() === value.toLowerCase() ||
+      d.codes.some(c => c.toLowerCase() === value.toLowerCase())
+    );
+    if (found) { brandName = brand; break; }
+  }
+  if (!found) {
+    out.textContent = 'لم يتم العثور على الجهاز في قاعدة البيانات الحالية.';
+    return;
+  }
+  const info = DeviceDatabase.getDeviceInfo(brandName, found.model);
+  const rows = [
+    ['الشركة', info.brand],
+    ['الموديل', info.model],
+    ['رموز الموديل', info.codes.join(', ') || 'غير متوفرة'],
+    ['المعالج', info.chipset],
+    ['Android عند الإطلاق', info.android]
+  ];
+  out.innerHTML = `
+    <div class="device-card">
+      <div class="device-card-head">
+        <div class="device-icon">📱</div>
+        <div><small>DEVICE INFORMATION</small>
+        <h3>${escapeDeviceText(info.model)}</h3>
+        <span>${escapeDeviceText(info.brand)}</span></div>
+      </div>
+      <div class="device-details">
+        ${rows.map(([label,val]) => `
+          <div class="device-row">
+            <span>${label}</span>
+            <strong>${escapeDeviceText(val)}</strong>
+          </div>`).join('')}
+      </div>
+      <div class="device-status">✓ تم العثور على الجهاز في قاعدة البيانات</div>
+    </div>`;
+}
+function escapeDeviceText(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  })[c]);
+}
+</script>
+
+</body>
+</html>
