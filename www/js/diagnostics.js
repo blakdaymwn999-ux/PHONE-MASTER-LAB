@@ -1,24 +1,45 @@
 window.PhoneDiagnostics = {
-  run() {
-    const report = [];
-    report.push('PHONE MASTER LAB - DIAGNOSTIC REPORT');
-    report.push('Browser: ' + navigator.userAgent);
-    report.push('Screen: ' + screen.width + ' x ' + screen.height);
-    report.push('Language: ' + navigator.language);
-    report.push('Online: ' + navigator.onLine);
-    report.push('Platform: ' + navigator.platform);
+  async run() {
+    const result = document.getElementById('result');
+    const lines = [];
 
-    if (navigator.getBattery) {
-      navigator.getBattery().then(b => {
-        report.push('Battery: ' + Math.round(b.level * 100) + '%');
-        report.push('Charging: ' + b.charging);
-        document.getElementById('result').textContent = report.join('\n');
-      });
+    const add = (label, value) => {
+      lines.push(label + ': ' + value);
+    };
+
+    add('PHONE MASTER LAB', 'تقرير فحص الجهاز');
+    add('المتصفح', navigator.userAgent);
+    add('النظام المعلن', navigator.platform || 'غير متاح');
+    add('لغة الجهاز', navigator.language);
+    add('حالة الإنترنت', navigator.onLine ? 'متصل' : 'غير متصل');
+    add('الشاشة', screen.width + ' × ' + screen.height);
+    add('كثافة الشاشة', window.devicePixelRatio || 'غير متاحة');
+    add('الذاكرة التقريبية', navigator.deviceMemory ? navigator.deviceMemory + ' GB' : 'غير متاحة');
+    add('عدد المعالجات المنطقية', navigator.hardwareConcurrency || 'غير متاح');
+
+    if (navigator.connection) {
+      add('نوع الاتصال', navigator.connection.effectiveType || 'غير معروف');
+      add('سرعة الاتصال المقدرة', navigator.connection.downlink ? navigator.connection.downlink + ' Mbps' : 'غير متاحة');
     } else {
-      report.push('Battery API: Not available');
+      add('معلومات الشبكة', 'غير متاحة');
     }
 
-    document.getElementById('result').textContent = report.join('\n');
+    if (navigator.getBattery) {
+      try {
+        const battery = await navigator.getBattery();
+        add('مستوى البطارية', Math.round(battery.level * 100) + '%');
+        add('حالة الشحن', battery.charging ? 'قيد الشحن' : 'لا تشحن');
+      } catch {
+        add('البطارية', 'تعذر قراءة المعلومات');
+      }
+    } else {
+      add('البطارية', 'واجهة القراءة غير مدعومة');
+    }
+
+    add('الشركة والموديل', 'يتطلبان إضافة Android Native');
+    add('المعالج الحقيقي', 'يتطلبان صلاحيات Android Native');
+
+    result.textContent = lines.join('\n');
   },
 
   vibration() {
